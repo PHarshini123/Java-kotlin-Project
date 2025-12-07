@@ -1,15 +1,9 @@
 pipeline {
     agent any
 
-    environment {
-        // Adjust these if needed for your Jenkins agent
-        JAVA_HOME = "/usr/lib/jvm/java-17-openjdk"
-        PATH = "${JAVA_HOME}/bin:${env.PATH}"
-    }
-
     tools {
-        jdk 'java-17'        // Name of JDK configured in Jenkins
-        maven 'Maven3'       // Name of Maven configured in Jenkins
+        jdk 'java-17'        // Jenkins JDK tool name
+        maven 'Maven3'       // Jenkins Maven tool name
     }
 
     stages {
@@ -24,21 +18,21 @@ pipeline {
         stage('Clean') {
             steps {
                 echo 'Cleaning previous builds...'
-                sh 'mvn clean'
+                bat 'mvn clean'
             }
         }
 
         stage('Compile') {
             steps {
                 echo 'Compiling Kotlin and Java sources...'
-                sh 'mvn compile'
+                bat 'mvn compile'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Running unit tests...'
-                sh 'mvn test'
+                bat 'mvn test'
             }
             post {
                 always {
@@ -50,7 +44,7 @@ pipeline {
         stage('Package') {
             steps {
                 echo 'Packaging Spring Boot application...'
-                sh 'mvn package'
+                bat 'mvn package'
             }
         }
 
